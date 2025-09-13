@@ -1,0 +1,154 @@
+/*mobile and primary design*/
+:root{
+  --main-background: hsl(233, 47%, 7%);
+  --card-background: hsl(244, 37%, 16%);
+  --overlay-color: hsla(277, 57%, 58%, 0.8);/*need help with this color, tried everything but I could not match design here, i used a color code picker to find the closest match*/
+  --span-color: hsl(277, 64%, 61%);
+  --main-headeing-text-and-stats: hsl(0, 0%, 100%);
+  --main-text: hsla(0, 0%, 100%, 0.75);
+  --stats-heading: hsla(0, 0%, 100%, 0.6);
+  --primary-font: Inter;
+  --secondary-font: 'Lexend Deca';
+  border: none;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body{
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--primary-font);
+  background-color: var(--main-background);
+}
+p{
+  font-size: 15px;
+}
+.main-container{
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--card-background);
+  margin-top: 60px;
+  margin-bottom: 60px;
+  border-radius: 10px;
+}
+.image-container{
+  width: 100%;
+  height: auto;
+  border-radius: 10px 10px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.image-container img{
+  width: 100%;
+  height: 100%;
+  border-radius: 10px 10px 0 0;
+}
+.image-overlay{
+  background-color: var(--overlay-color);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  border-radius: 10px 10px 0 0;
+}
+.heading-text-container{
+  text-align: center;
+  width: 80%;
+  color: var(--main-headeing-text-and-stats);
+  font-weight: 700;
+  margin-top: 10px;
+}
+.heading-text-container span{
+  color: var(--span-color)
+}
+.main-text-container{
+  text-align: center;
+  color: var(--main-text);
+  width: 80%;
+}
+.main-text-container p{
+  font-size: 0.80rem;/*need help with font size, width and padding or margin here*/
+  font-weight: 400;
+}
+.stats-container{
+  font-family: var(--secondary-font);
+  margin-bottom: 20px;
+}
+.stats >h2, .stats >p{
+  margin: 0;
+  font-weight: 400;
+}
+.stats{
+  margin: 15px;
+  text-align: center;
+}
+.stats >h2{
+  color: var(--main-headeing-text-and-stats)
+}
+.stats >p{
+  color: var(--stats-heading);
+  font-size: 0.75rem;
+}/*Gonna need help with font-size here*/
+.second-image{
+  display: none;
+}
+/*table and desktop design*/
+@media all and (min-width: 768px) and (max-width: 1440px){
+  .main-container{
+    flex-direction: row-reverse;
+    max-width: 75%;
+  }
+  .image-container img:first-of-type {
+    display: none;
+  }
+  .image-container img:last-of-type {
+    display: block;
+    border-radius: 0 10px 10px 0;
+  }
+  .image-container{
+    border-radius: 0 10px 10px 0;
+  }
+  .image-overlay{
+    border-radius: 0 10px 10px 0;
+  }
+  .content-container{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .heading-text-container{
+    width: 67%;
+    text-align: left;
+    margin-top: -50px;
+  }
+  .heading-text{
+    margin-top: 0;
+  }
+  .main-text-container{
+    width: 67%;
+    text-align: left;
+  }
+  .main-text-container p{
+    font-size: 0.9rem;
+  }
+  .stats-container{
+    display: flex;
+    width: 67%;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-top: 50px;
+  }
+  .stats{
+    text-align: left;
+    margin: 0;
+  }
+}
